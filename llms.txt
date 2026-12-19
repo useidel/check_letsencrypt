@@ -2,7 +2,11 @@
 
 > A Nagios/Icinga plugin for checking Let’s Encrypt certificate expiry.
 
-The shell plugin can inspect local certificates under `/etc/letsencrypt/live` or query certificate information through `crt.sh`. It supports configurable warning and critical day thresholds and requires curl and bc for remote checks.
+The POSIX shell plugin can inspect local certificates under `/etc/letsencrypt/live` (via `sudo -n openssl`) or query certificate information through `crt.sh` (default, requires curl). It supports configurable warning and critical day thresholds (defaults: 30 and 10 days).
+
+Usage: `check_letsencrypt.sh -n <CN> [-l|-r] [-w <warning>] [-c <critical>]`
+
+Exit codes follow the Nagios convention: 0 OK, 1 WARNING, 2 CRITICAL (including an already expired certificate), 3 UNKNOWN (invalid arguments, missing tools, or certificate data not available).
 
 ## Repository overview
 
